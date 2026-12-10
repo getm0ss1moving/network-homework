@@ -1,0 +1,4 @@
+{"time": "2026-11-15T20:32:48", "event": "data_loaded", "client_id": "client3", "path": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/client3_data.pt", "samples": 2000}
+{"time": "2026-11-15T20:32:49", "event": "model_received", "client_id": "client3", "round": 1, "wire_bytes": 828926, "payload_bytes": 828540, "duration_s": 0.0025019580498337746, "wait_s": 0.0006631249561905861, "receive_s": 0.0018388330936431885}
+{"time": "2026-11-15T20:32:49", "event": "delay_injected", "client_id": "client3", "round": 1, "seconds": 5.0}
+{"time": "2026-11-15T20:32:55", "event": "disconnected", "client_id": "client3", "reason": "[Errno 32] Broken pipe", "residual_committed": false}

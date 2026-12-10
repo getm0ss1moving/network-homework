@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "run_directory": "results/terminal_capture/20261115_203005",
+  "run_manifest_sha256": "a0908f0ab8d5c8d83dd67b1f0220af5587a6631c55be65d8285a8a0620d23329",
+  "reviewed_at": "2026-11-15T20:35:52.939124+08:00",
+  "content_review_passed": true,
+  "source": "用户在本次会话提供的五张终端内容区域截图",
+  "image_processing": "原始PNG字节复制，只调整归档文件名，未修改图像内容",
+  "review_method": "目视比对截图中的目录、PID、轮次、样本量、字节数、耗时、准确率及推理值；原始日志和模型另由verify_submission.py核对",
+  "images": [
+    {
+      "index": 1,
+      "title": "中心训练",
+      "scene": "central",
+      "source_filename": "截屏2026-11-15 20.30.44.png",
+      "file": "docs/figures/终端截图_01_中心训练.png",
+      "sha256": "ba45c724bc18a5c0369908015fbc1ecbfea439867ef38dbecbebf69690659732",
+      "size_px": [
+        998,
+        642
+      ],
+      "screen_text": "results/terminal_capture/20261115_203005/screen_01_中心训练.txt",
+      "screen_text_sha256": "d4ab362ba7205306efa010e63299aef1a45e3f58e80fb0414c2031a9395f57e4",
+      "visual_review": "关键字段清晰，已逐张与本次运行文本及原始记录核对"
+    },
+    {
+      "index": 2,
+      "title": "环形拓扑",
+      "scene": "ring",
+      "source_filename": "截屏2026-11-15 20.31.40.png",
+      "file": "docs/figures/终端截图_02_环形拓扑.png",
+      "sha256": "596aebb9a90dbc3fe1120d2dc5a69b28c2bc098d705d54ce9c5deecd2fe5bc93",
+      "size_px": [
+        988,
+        720
+      ],
+      "screen_text": "results/terminal_capture/20261115_203005/screen_02_环形拓扑.txt",
+      "screen_text_sha256": "0e8db3961ed928f69c80af9d937f547b0bfb65aded19c03a7e71c3b6a4c24169",
+      "visual_review": "关键字段清晰，已逐张与本次运行文本及原始记录核对"
+    },
+    {
+      "index": 3,
+      "title": "两级聚合",
+      "scene": "hierarchical",
+      "source_filename": "截屏2026-11-15 20.32.45.png",
+      "file": "docs/figures/终端截图_03_两级聚合.png",
+      "sha256": "e7c2f350b8634f0f12f7c524de6002ca974d7d1b9fe724e1d3b43dc73ac96ff9",
+      "size_px": [
+        940,
+        812
+      ],
+      "screen_text": "results/terminal_capture/20261115_203005/screen_03_两级聚合.txt",
+      "screen_text_sha256": "bfaf36c766ddf351e304a81d8239c8064e69bf3ffef26070f6075101aeb890f9",
+      "visual_review": "关键字段清晰，已逐张与本次运行文本及原始记录核对"
+    },
+    {
+      "index": 4,
+      "title": "掉队容错",
+      "scene": "straggler",
+      "source_filename": "截屏2026-11-15 20.33.42.png",
+      "file": "docs/figures/终端截图_04_掉队容错.png",
+      "sha256": "bee89ec20f32e795593bad4d04e3ebf96790e0003f026f02778aad991b33498c",
+      "size_px": [
+        930,
+        580
+      ],
+      "screen_text": "results/terminal_capture/20261115_203005/screen_04_掉队容错.txt",
+      "screen_text_sha256": "016b7863cdb7b3610ece5d4daaf251da283db372e40eda16604c21a5e00b4fa0",
+      "visual_review": "关键字段清晰，已逐张与本次运行文本及原始记录核对"
+    },
+    {
+      "index": 5,
+      "title": "模型推理",
+      "scene": "inference",
+      "source_filename": "截屏2026-11-15 20.33.53.png",
+      "file": "docs/figures/终端截图_05_模型推理.png",
+      "sha256": "9858a12eb0febe9602e63b52fad78a8da20255a638bab6d83aaedc64d087ee9b",
+      "size_px": [
+        902,
+        922
+      ],
+      "screen_text": "results/terminal_capture/20261115_203005/screen_05_模型推理.txt",
+      "screen_text_sha256": "e32406e0443c5f0937bc1bb1c4b2425091ca6c8310cc2d37683b356fb700c01c",
+      "visual_review": "关键字段清晰，已逐张与本次运行文本及原始记录核对"
+    }
+  ]
+}

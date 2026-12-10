@@ -1,0 +1,23 @@
+TCP 联邦学习真实运行 | 03 云边端两级聚合
+段泽羽 524030910150 / 葛思 524030910149
+证据目录: results/terminal_capture/validation_20261115/hierarchical
+配置: seed=42 rounds=3 epochs=1 limit=0 mode=fp32 TCP=127.0.0.1
+本屏为刚完成运行的日志摘录；完整原始 JSONL 未改写。
+server:PID=4872  edge1:PID=4873  edge2:PID=4875
+client1:PID=4876  client2:PID=4877  client3:PID=4878
+client4:PID=4879  client5:PID=4880  client6:PID=4881
+edge1.log:
+  r=1 [client1,client2,client3] samples=30000 round_s=2.575
+  r=2 [client1,client2,client3] samples=30000 round_s=2.076
+  r=3 [client1,client2,client3] samples=30000 round_s=2.011
+edge2.log:
+  r=1 [client4,client5,client6] samples=30000 round_s=2.533
+  r=2 [client4,client5,client6] samples=30000 round_s=2.079
+  r=3 [client4,client5,client6] samples=30000 round_s=2.030
+server.log:
+  r=1 [edge1,edge2] samples=60000 round_s=2.586
+  r=2 [edge1,edge2] samples=60000 round_s=2.087
+  r=3 [edge1,edge2] samples=60000 round_s=2.038
+1 Cloud + 2 Edge + 6 Client；每端10000条互斥数据
+完整测试集 n=10000; 最终准确率=96.00%
+云端按各边缘实际样本量加权；通信总量需要同时计入两层。

@@ -1,0 +1,26 @@
+{
+  "计算机网络大作业_2026-2027-1.docx": {
+    "bytes": 56423,
+    "sha256": "9a6bcd08f0c4087fc268847564694a66eed8c0ce593d1e32d56b06ba430def9b"
+  },
+  "test_data.pt": {
+    "bytes": 31441909,
+    "sha256": "d70adec0a171ccc123f029aa040250f41800e50bae7a7ab115a385cc73d81a83"
+  },
+  "model.py": {
+    "bytes": 2973,
+    "sha256": "541dc4c1d4ab098cbde75b949d41fa13667b3ed8bd3c3b9eb84dcf9b8ef8772d"
+  },
+  "client1_data.pt": {
+    "bytes": 62881933,
+    "sha256": "36e768b59282c6b1e886b5d202fa9d70f503e7eaf5b6c79c0a23ce78723cf61d"
+  },
+  "client2_data.pt": {
+    "bytes": 62881933,
+    "sha256": "8db40e581d6435d42520f32b3ada460f59cf971432ce15ffc6c1af0a16d54eee"
+  },
+  "client3_data.pt": {
+    "bytes": 62881933,
+    "sha256": "1201067bdfaa5df75c475ed7ae0103a02f030fd51779c068824a499a242e80d5"
+  }
+}

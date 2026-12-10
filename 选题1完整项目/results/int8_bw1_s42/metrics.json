@@ -1,0 +1,852 @@
+{
+  "config": {
+    "host": "127.0.0.1",
+    "port": 52680,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_bw1_s42",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 42,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": false,
+    "bandwidth_mbps": 1.0,
+    "latency_ms": 0.0
+  },
+  "initial": {
+    "accuracy": 0.1126,
+    "loss": 2.311101776123047,
+    "test_samples": 10000,
+    "confusion_matrix": [
+      [
+        610,
+        86,
+        0,
+        2,
+        0,
+        0,
+        8,
+        0,
+        61,
+        213
+      ],
+      [
+        130,
+        335,
+        0,
+        0,
+        0,
+        12,
+        142,
+        0,
+        322,
+        194
+      ],
+      [
+        686,
+        30,
+        0,
+        1,
+        0,
+        0,
+        32,
+        0,
+        80,
+        203
+      ],
+      [
+        475,
+        209,
+        0,
+        1,
+        0,
+        0,
+        115,
+        0,
+        140,
+        70
+      ],
+      [
+        396,
+        78,
+        0,
+        0,
+        0,
+        0,
+        12,
+        0,
+        269,
+        227
+      ],
+      [
+        231,
+        187,
+        0,
+        2,
+        0,
+        0,
+        35,
+        0,
+        391,
+        46
+      ],
+      [
+        221,
+        390,
+        0,
+        0,
+        0,
+        0,
+        6,
+        0,
+        207,
+        134
+      ],
+      [
+        222,
+        42,
+        0,
+        0,
+        0,
+        1,
+        96,
+        1,
+        548,
+        118
+      ],
+      [
+        529,
+        235,
+        0,
+        0,
+        0,
+        0,
+        38,
+        0,
+        35,
+        137
+      ],
+      [
+        302,
+        107,
+        0,
+        0,
+        0,
+        0,
+        10,
+        0,
+        452,
+        138
+      ]
+    ]
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "participants": [
+        "client1",
+        "client2",
+        "client3"
+      ],
+      "dropped": [],
+      "samples": 60000,
+      "round_s": 11.742161584086716,
+      "upload_wire_bytes": 625718,
+      "download_wire_bytes": 2486778,
+      "ack_wire_bytes": 573,
+      "encoding": {
+        "raw_bytes": 827688,
+        "encoded_bytes": 828540,
+        "encode_s": 0.0008165829349309206,
+        "relative_error": 0.0
+      },
+      "nodes": [
+        {
+          "id": "client1",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.6320355830248445
+          },
+          "receive": {
+            "wire_bytes": 208575,
+            "payload_bytes": 208011,
+            "duration_s": 5.064011958194897,
+            "wait_s": 3.4060537081677467,
+            "receive_s": 1.65795825002715,
+            "decode_s": 0.006218999857082963
+          },
+          "client_metrics": {
+            "train_s": 3.038239707937464,
+            "train_loss": 0.7960861467123032,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208011,
+            "encode_s": 0.0037309168837964535,
+            "relative_error": 0.027550813118235325,
+            "download_decode_s": 0.0036734999157488346
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client2",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.6347012089099735
+          },
+          "receive": {
+            "wire_bytes": 208572,
+            "payload_bytes": 208010,
+            "duration_s": 5.098451499827206,
+            "wait_s": 3.441552999895066,
+            "receive_s": 1.6568984999321401,
+            "decode_s": 0.005512249888852239
+          },
+          "client_metrics": {
+            "train_s": 3.074674875009805,
+            "train_loss": 0.815083691072464,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208010,
+            "encode_s": 0.0029894160106778145,
+            "relative_error": 0.02876186678777864,
+            "download_decode_s": 0.0029488331638276577
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client3",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.63479945785366
+          },
+          "receive": {
+            "wire_bytes": 208571,
+            "payload_bytes": 208009,
+            "duration_s": 5.071766874985769,
+            "wait_s": 3.41391733312048,
+            "receive_s": 1.6578495418652892,
+            "decode_s": 0.0036359999794512987
+          },
+          "client_metrics": {
+            "train_s": 3.046618958003819,
+            "train_loss": 0.8074997169494629,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208009,
+            "encode_s": 0.003324416931718588,
+            "relative_error": 0.02869507245132315,
+            "download_decode_s": 0.0030041669961065054
+          },
+          "codec": "int8"
+        }
+      ],
+      "accuracy": 0.9426,
+      "loss": 0.19674517364501953,
+      "test_samples": 10000,
+      "confusion_matrix": [
+        [
+          972,
+          1,
+          0,
+          0,
+          0,
+          0,
+          2,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          1122,
+          3,
+          2,
+          0,
+          0,
+          3,
+          0,
+          4,
+          1
+        ],
+        [
+          9,
+          3,
+          969,
+          6,
+          7,
+          0,
+          9,
+          13,
+          15,
+          1
+        ],
+        [
+          0,
+          1,
+          27,
+          937,
+          1,
+          17,
+          0,
+          11,
+          11,
+          5
+        ],
+        [
+          1,
+          2,
+          5,
+          1,
+          921,
+          0,
+          10,
+          3,
+          6,
+          33
+        ],
+        [
+          10,
+          1,
+          2,
+          19,
+          2,
+          838,
+          6,
+          1,
+          8,
+          5
+        ],
+        [
+          17,
+          5,
+          2,
+          0,
+          8,
+          9,
+          913,
+          1,
+          3,
+          0
+        ],
+        [
+          1,
+          10,
+          38,
+          2,
+          1,
+          0,
+          0,
+          951,
+          2,
+          23
+        ],
+        [
+          15,
+          7,
+          16,
+          9,
+          6,
+          11,
+          3,
+          10,
+          891,
+          6
+        ],
+        [
+          12,
+          10,
+          3,
+          10,
+          21,
+          7,
+          0,
+          30,
+          4,
+          912
+        ]
+      ],
+      "elapsed_s": 12.359523375052959,
+      "cumulative_wire_bytes": 3113069,
+      "model_hash": "5dc92c0f2dc7ea9e8703ea3844912dbb9ef22ac84ff233bf904306dffddf7623"
+    },
+    {
+      "round": 2,
+      "participants": [
+        "client1",
+        "client2",
+        "client3"
+      ],
+      "dropped": [],
+      "samples": 60000,
+      "round_s": 11.49046045797877,
+      "upload_wire_bytes": 625730,
+      "download_wire_bytes": 2486778,
+      "ack_wire_bytes": 573,
+      "encoding": {
+        "raw_bytes": 827688,
+        "encoded_bytes": 828540,
+        "encode_s": 0.0005851660389453173,
+        "relative_error": 0.0
+      },
+      "nodes": [
+        {
+          "id": "client1",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.635257374960929
+          },
+          "receive": {
+            "wire_bytes": 208579,
+            "payload_bytes": 208014,
+            "duration_s": 4.810304749989882,
+            "wait_s": 3.1521687919739634,
+            "receive_s": 1.6581359580159187,
+            "decode_s": 0.007952459156513214
+          },
+          "client_metrics": {
+            "train_s": 3.1295071251224726,
+            "train_loss": 0.19385324952602387,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208014,
+            "encode_s": 0.0030763749964535236,
+            "relative_error": 0.021575619077777032,
+            "download_decode_s": 0.003944291966035962
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client2",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.632318374933675
+          },
+          "receive": {
+            "wire_bytes": 208576,
+            "payload_bytes": 208014,
+            "duration_s": 4.845146333100274,
+            "wait_s": 3.18790370807983,
+            "receive_s": 1.6572426250204444,
+            "decode_s": 0.006552374921739101
+          },
+          "client_metrics": {
+            "train_s": 3.165180040989071,
+            "train_loss": 0.20599796261787415,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208014,
+            "encode_s": 0.0029816660098731518,
+            "relative_error": 0.02200630391464815,
+            "download_decode_s": 0.00400366703979671
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client3",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.63534575002268
+          },
+          "receive": {
+            "wire_bytes": 208575,
+            "payload_bytes": 208010,
+            "duration_s": 4.823506582994014,
+            "wait_s": 3.1642390000633895,
+            "receive_s": 1.6592675829306245,
+            "decode_s": 0.005105666816234589
+          },
+          "client_metrics": {
+            "train_s": 3.1439082499127835,
+            "train_loss": 0.20239596775770188,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208010,
+            "encode_s": 0.0028774160891771317,
+            "relative_error": 0.02627386130329268,
+            "download_decode_s": 0.0030664168298244476
+          },
+          "codec": "int8"
+        }
+      ],
+      "accuracy": 0.9685,
+      "loss": 0.1042103437423706,
+      "test_samples": 10000,
+      "confusion_matrix": [
+        [
+          972,
+          0,
+          1,
+          0,
+          0,
+          1,
+          1,
+          2,
+          3,
+          0
+        ],
+        [
+          0,
+          1126,
+          3,
+          2,
+          0,
+          0,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          5,
+          1,
+          994,
+          8,
+          1,
+          0,
+          3,
+          8,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          2,
+          994,
+          0,
+          2,
+          0,
+          7,
+          3,
+          2
+        ],
+        [
+          1,
+          2,
+          3,
+          0,
+          950,
+          0,
+          8,
+          1,
+          2,
+          15
+        ],
+        [
+          3,
+          1,
+          1,
+          28,
+          0,
+          850,
+          4,
+          1,
+          2,
+          2
+        ],
+        [
+          8,
+          3,
+          1,
+          1,
+          3,
+          3,
+          937,
+          0,
+          2,
+          0
+        ],
+        [
+          1,
+          5,
+          16,
+          2,
+          0,
+          0,
+          0,
+          997,
+          2,
+          5
+        ],
+        [
+          7,
+          2,
+          4,
+          16,
+          4,
+          4,
+          2,
+          10,
+          922,
+          3
+        ],
+        [
+          9,
+          7,
+          0,
+          17,
+          4,
+          4,
+          0,
+          22,
+          3,
+          943
+        ]
+      ],
+      "elapsed_s": 24.498466041870415,
+      "cumulative_wire_bytes": 6226150,
+      "model_hash": "1a088cfd0de9b823bef245cc731c101812860710a0fcad23c7d06fa989cb9e88"
+    },
+    {
+      "round": 3,
+      "participants": [
+        "client1",
+        "client2",
+        "client3"
+      ],
+      "dropped": [],
+      "samples": 60000,
+      "round_s": 11.435078000184149,
+      "upload_wire_bytes": 625732,
+      "download_wire_bytes": 2486778,
+      "ack_wire_bytes": 573,
+      "encoding": {
+        "raw_bytes": 827688,
+        "encoded_bytes": 828540,
+        "encode_s": 0.000571833923459053,
+        "relative_error": 0.0
+      },
+      "nodes": [
+        {
+          "id": "client1",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.632365207886323
+          },
+          "receive": {
+            "wire_bytes": 208577,
+            "payload_bytes": 208013,
+            "duration_s": 4.759629165986553,
+            "wait_s": 3.1016319158952683,
+            "receive_s": 1.6579972500912845,
+            "decode_s": 0.0046141669154167175
+          },
+          "client_metrics": {
+            "train_s": 3.0784310000017285,
+            "train_loss": 0.12473899947404861,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208013,
+            "encode_s": 0.003341374918818474,
+            "relative_error": 0.023494907421845183,
+            "download_decode_s": 0.004832457983866334
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client2",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.634578792145476
+          },
+          "receive": {
+            "wire_bytes": 208578,
+            "payload_bytes": 208014,
+            "duration_s": 4.793041625060141,
+            "wait_s": 3.135152292205021,
+            "receive_s": 1.6578893328551203,
+            "decode_s": 0.0042413328774273396
+          },
+          "client_metrics": {
+            "train_s": 3.112229249905795,
+            "train_loss": 0.13472341787815095,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208014,
+            "encode_s": 0.0028690409380942583,
+            "relative_error": 0.023845932440518528,
+            "download_decode_s": 0.004357666941359639
+          },
+          "codec": "int8"
+        },
+        {
+          "id": "client3",
+          "samples": 20000,
+          "send": {
+            "wire_bytes": 828926,
+            "payload_bytes": 828540,
+            "duration_s": 6.634780166903511
+          },
+          "receive": {
+            "wire_bytes": 208577,
+            "payload_bytes": 208014,
+            "duration_s": 4.772248333087191,
+            "wait_s": 3.1137846659403294,
+            "receive_s": 1.6584636671468616,
+            "decode_s": 0.0035022920928895473
+          },
+          "client_metrics": {
+            "train_s": 3.0906948330812156,
+            "train_loss": 0.13584683904647826,
+            "examples_seen": 20000,
+            "raw_bytes": 827688,
+            "encoded_bytes": 208014,
+            "encode_s": 0.002824542112648487,
+            "relative_error": 0.022595344690937533,
+            "download_decode_s": 0.00331204105168581
+          },
+          "codec": "int8"
+        }
+      ],
+      "accuracy": 0.9775,
+      "loss": 0.07248135986328125,
+      "test_samples": 10000,
+      "confusion_matrix": [
+        [
+          970,
+          0,
+          2,
+          0,
+          0,
+          0,
+          3,
+          1,
+          4,
+          0
+        ],
+        [
+          0,
+          1127,
+          2,
+          1,
+          0,
+          1,
+          2,
+          0,
+          2,
+          0
+        ],
+        [
+          4,
+          2,
+          1011,
+          1,
+          0,
+          0,
+          1,
+          6,
+          7,
+          0
+        ],
+        [
+          0,
+          0,
+          5,
+          988,
+          0,
+          5,
+          0,
+          5,
+          5,
+          2
+        ],
+        [
+          1,
+          0,
+          3,
+          0,
+          964,
+          0,
+          5,
+          1,
+          2,
+          6
+        ],
+        [
+          2,
+          0,
+          0,
+          4,
+          0,
+          879,
+          3,
+          1,
+          2,
+          1
+        ],
+        [
+          5,
+          3,
+          1,
+          0,
+          3,
+          4,
+          942,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          4,
+          21,
+          1,
+          1,
+          0,
+          0,
+          983,
+          3,
+          14
+        ],
+        [
+          3,
+          1,
+          4,
+          4,
+          4,
+          3,
+          2,
+          1,
+          948,
+          4
+        ],
+        [
+          4,
+          7,
+          0,
+          10,
+          10,
+          5,
+          0,
+          7,
+          3,
+          963
+        ]
+      ],
+      "elapsed_s": 36.56442570802756,
+      "cumulative_wire_bytes": 9339233,
+      "model_hash": "cb567cc30baa86b82523e1c8fd657230614f578bc0d31e0034a2a124ca5b3d8a"
+    }
+  ]
+}

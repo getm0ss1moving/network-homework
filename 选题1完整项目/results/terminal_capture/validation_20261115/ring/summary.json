@@ -1,0 +1,7 @@
+{
+  "final_accuracy": 0.9823,
+  "rounds": 3,
+  "elapsed_s": 24.30864020786248,
+  "model_sha256": "72f3c03e43d421c8dba13dca72d660abbe5ac86ce1b59385deb1dab7dff6e765",
+  "test_samples": 10000
+}

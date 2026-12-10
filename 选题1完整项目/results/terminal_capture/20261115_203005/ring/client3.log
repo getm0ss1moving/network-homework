@@ -1,0 +1,8 @@
+{"time": "2026-11-15T20:31:04", "event": "data_loaded", "client_id": "client3", "path": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/client3_data.pt", "samples": 20000}
+{"time": "2026-11-15T20:31:04", "event": "ring_listening", "node": 3, "port": 55777, "next_port": 55775}
+{"time": "2026-11-15T20:31:10", "event": "ring_received", "round": 1, "node": 3, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 5.844784915912896, "wait_s": 5.844033207977191, "receive_s": 0.000751707935705781}
+{"time": "2026-11-15T20:31:13", "event": "ring_sent", "round": 1, "node": 3, "to": 1, "metrics": {"train_s": 2.6352367911022156, "train_loss": 0.1439069508075714, "examples_seen": 20000}, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 0.0005379167851060629}
+{"time": "2026-11-15T20:31:18", "event": "ring_received", "round": 2, "node": 3, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 5.268986374838278, "wait_s": 5.2684350409545, "receive_s": 0.0005513338837772608}
+{"time": "2026-11-15T20:31:20", "event": "ring_sent", "round": 2, "node": 3, "to": 1, "metrics": {"train_s": 2.5741449159104377, "train_loss": 0.08434895117878914, "examples_seen": 20000}, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 0.0004938328638672829}
+{"time": "2026-11-15T20:31:26", "event": "ring_received", "round": 3, "node": 3, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 5.190533667104319, "wait_s": 5.1900681250263005, "receive_s": 0.0004655420780181885}
+{"time": "2026-11-15T20:31:28", "event": "ring_sent", "round": 3, "node": 3, "to": 1, "metrics": {"train_s": 2.5864511660765857, "train_loss": 0.06364915485978126, "examples_seen": 20000}, "wire_bytes": 828736, "payload_bytes": 828540, "duration_s": 0.00038066599518060684}

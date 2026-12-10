@@ -1,0 +1,19 @@
+{
+  "host": "127.0.0.1",
+  "port": 54269,
+  "clients": "client1,client2,client3",
+  "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+  "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/terminal_capture/validation_20261115/central",
+  "rounds": 3,
+  "epochs": 1,
+  "batch_size": 128,
+  "lr": 0.01,
+  "seed": 42,
+  "threads": 1,
+  "timeout": 120.0,
+  "min_clients": null,
+  "mode": "fp32",
+  "error_feedback": false,
+  "bandwidth_mbps": 0.0,
+  "latency_ms": 0.0
+}

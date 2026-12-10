@@ -1,0 +1,57 @@
+test_client_path_isolation (test_business.BusinessTests.test_client_path_isolation) ... ok
+test_delta_reconstruction (test_business.BusinessTests.test_delta_reconstruction) ... ok
+test_empty_aggregation_rejected (test_business.BusinessTests.test_empty_aggregation_rejected) ... ok
+test_feedback_candidate_not_committed_by_encoding (test_business.BusinessTests.test_feedback_candidate_not_committed_by_encoding) ... ok
+test_hash_order_independent (test_business.BusinessTests.test_hash_order_independent) ... ok
+test_hierarchical_weight_equivalence (test_business.BusinessTests.test_hierarchical_weight_equivalence) ... ok
+test_partial_renormalization (test_business.BusinessTests.test_partial_renormalization) ... ok
+test_weight_by_samples (test_business.BusinessTests.test_weight_by_samples) ... ok
+test_insufficient_quorum_preserves_model (test_federation.FederationTests.test_insufficient_quorum_preserves_model) ... {"time": "2026-11-15T19:43:37", "event": "broadcast", "role": "test", "round": 1, "client_id": "client2", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 4.9459049478173256e-05}
+{"time": "2026-11-15T19:43:37", "event": "broadcast", "role": "test", "round": 1, "client_id": "client1", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 5.579204298555851e-05}
+{"time": "2026-11-15T19:43:37", "event": "update_received", "role": "test", "round": 1, "client_id": "client1", "codec": "fp32", "wire_bytes": 453, "payload_bytes": 145, "duration_s": 0.00017337501049041748, "wait_s": 0.0001599169336259365, "receive_s": 1.3458076864480972e-05, "decode_s": 2.879183739423752e-05}
+{"time": "2026-11-15T19:43:38", "event": "client_timeout", "round": 1, "client_id": "client2", "deadline_s": 0.2}
+{"time": "2026-11-15T19:43:38", "event": "round_skipped", "role": "test", "round": 1, "participants": [], "dropped": ["client2"], "samples": 0, "round_s": 0.2016257920768112, "skipped": true, "reason": "有效更新 1 少于 quorum 2，保留原模型", "upload_wire_bytes": 453, "download_wire_bytes": 1056, "ack_wire_bytes": 192, "nodes": []}
+ok
+test_invalid_quorum_rejected (test_federation.FederationTests.test_invalid_quorum_rejected) ... ok
+test_partial_deadline_renormalizes (test_federation.FederationTests.test_partial_deadline_renormalizes) ... {"time": "2026-11-15T19:43:38", "event": "broadcast", "role": "test", "round": 1, "client_id": "client1", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 0.00024291686713695526}
+{"time": "2026-11-15T19:43:38", "event": "broadcast", "role": "test", "round": 1, "client_id": "client2", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 0.00037566595710814}
+{"time": "2026-11-15T19:43:38", "event": "broadcast", "role": "test", "round": 1, "client_id": "client3", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 0.00020637502893805504}
+{"time": "2026-11-15T19:43:38", "event": "update_received", "role": "test", "round": 1, "client_id": "client2", "codec": "fp32", "wire_bytes": 453, "payload_bytes": 145, "duration_s": 0.0012118339072912931, "wait_s": 0.0011161668226122856, "receive_s": 9.566708467900753e-05, "decode_s": 0.00035012513399124146}
+{"time": "2026-11-15T19:43:38", "event": "update_received", "role": "test", "round": 1, "client_id": "client1", "codec": "fp32", "wire_bytes": 453, "payload_bytes": 145, "duration_s": 0.0016935409512370825, "wait_s": 0.0014618330169469118, "receive_s": 0.00023170793429017067, "decode_s": 0.00016912491992115974}
+{"time": "2026-11-15T19:43:38", "event": "client_timeout", "round": 1, "client_id": "client3", "deadline_s": 0.3}
+{"time": "2026-11-15T19:43:38", "event": "aggregated", "role": "test", "round": 1, "participants": ["client1", "client2"], "dropped": ["client3"], "samples": 3, "round_s": 0.30113537493161857, "upload_wire_bytes": 906, "download_wire_bytes": 1584, "ack_wire_bytes": 382}
+ok
+test_wrong_round_rejected (test_federation.FederationTests.test_wrong_round_rejected) ... {"time": "2026-11-15T19:43:39", "event": "broadcast", "role": "test", "round": 1, "client_id": "client1", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 0.00015279208309948444}
+{"time": "2026-11-15T19:43:39", "event": "client_failed", "round": 1, "client_id": "client1", "reason": "拒绝错轮、错基模型或身份不一致的更新"}
+{"time": "2026-11-15T19:43:39", "event": "round_skipped", "role": "test", "round": 1, "participants": [], "dropped": ["client1"], "samples": 0, "round_s": 0.0015871671494096518, "skipped": true, "reason": "有效更新 0 少于 quorum 1，保留原模型", "upload_wire_bytes": 453, "download_wire_bytes": 528, "ack_wire_bytes": 0, "nodes": []}
+ok
+test_zero_updates_preserves_model (test_federation.FederationTests.test_zero_updates_preserves_model) ... {"time": "2026-11-15T19:43:39", "event": "broadcast", "role": "test", "round": 1, "client_id": "client1", "wire_bytes": 528, "payload_bytes": 145, "duration_s": 6.533297710120678e-05}
+{"time": "2026-11-15T19:43:39", "event": "client_failed", "round": 1, "client_id": "client1", "reason": "timed out"}
+{"time": "2026-11-15T19:43:39", "event": "round_skipped", "role": "test", "round": 1, "participants": [], "dropped": ["client1"], "samples": 0, "round_s": 0.20177425001747906, "skipped": true, "reason": "有效更新 0 少于 quorum 1，保留原模型", "upload_wire_bytes": 0, "download_wire_bytes": 528, "ack_wire_bytes": 0, "nodes": []}
+ok
+test_corrupt_tensor_metadata_and_lengths (test_transport_codec.CodecTests.test_corrupt_tensor_metadata_and_lengths) ... ok
+test_delta_invalid_shape_and_residual (test_transport_codec.CodecTests.test_delta_invalid_shape_and_residual) ... ok
+test_delta_roundtrip_and_feedback_commit_is_explicit (test_transport_codec.CodecTests.test_delta_roundtrip_and_feedback_commit_is_explicit) ... ok
+test_feedback_improves_repeated_quantized_deltas (test_transport_codec.CodecTests.test_feedback_improves_repeated_quantized_deltas) ... ok
+test_fp32_and_gzip_roundtrip (test_transport_codec.CodecTests.test_fp32_and_gzip_roundtrip) ... ok
+test_gzip_truncation_trailing_members_and_bomb (test_transport_codec.CodecTests.test_gzip_truncation_trailing_members_and_bomb) ... ok
+test_int8_error_bound_and_zero (test_transport_codec.CodecTests.test_int8_error_bound_and_zero) ... ok
+test_nonfinite_and_unsupported_inputs (test_transport_codec.CodecTests.test_nonfinite_and_unsupported_inputs) ... ok
+test_nonfinite_raw_data_rejected (test_transport_codec.CodecTests.test_nonfinite_raw_data_rejected) ... ok
+test_quantization_metadata_rejected (test_transport_codec.CodecTests.test_quantization_metadata_rejected) ... ok
+test_size_limit_and_empty_state (test_transport_codec.CodecTests.test_size_limit_and_empty_state) ... ok
+test_supported_dtypes_noncontiguous (test_transport_codec.CodecTests.test_supported_dtypes_noncontiguous) ... ok
+test_template_key_shape_dtype_validation (test_transport_codec.CodecTests.test_template_key_shape_dtype_validation) ... ok
+test_corrupt_hash_rejected (test_transport_codec.TransportTests.test_corrupt_hash_rejected) ... ok
+test_eof_at_header_and_body (test_transport_codec.TransportTests.test_eof_at_header_and_body) ... ok
+test_fragmented_and_coalesced_frames (test_transport_codec.TransportTests.test_fragmented_and_coalesced_frames) ... ok
+test_invalid_envelope_rejected (test_transport_codec.TransportTests.test_invalid_envelope_rejected) ... ok
+test_metadata_validation (test_transport_codec.TransportTests.test_metadata_validation) ... ok
+test_oversized_and_invalid_lengths_rejected_before_body (test_transport_codec.TransportTests.test_oversized_and_invalid_lengths_rejected_before_body) ... ok
+test_real_tcp_roundtrip_pacing_and_delay (test_transport_codec.TransportTests.test_real_tcp_roundtrip_pacing_and_delay) ... ok
+test_socket_timeout_propagates (test_transport_codec.TransportTests.test_socket_timeout_propagates) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 2.199s
+
+OK

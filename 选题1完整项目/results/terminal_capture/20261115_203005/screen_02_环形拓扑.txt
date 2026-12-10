@@ -1,0 +1,20 @@
+TCP 联邦学习真实运行 | 02 无中心环形
+段泽羽 524030910150 / 葛思 524030910149
+证据目录: results/terminal_capture/20261115_203005/ring
+配置: seed=42 rounds=3 epochs=1 limit=0 mode=fp32 TCP=127.0.0.1
+本屏为刚完成运行的日志摘录；完整原始 JSONL 未改写。
+client1:PID=6830  client2:PID=6831  client3:PID=6832
+round=1 node1 -> node2 payload=828540 wire=828736 send_s=0.000649
+round=1 node2 -> node3 payload=828540 wire=828736 send_s=0.000659
+round=1 node3 -> node1 payload=828540 wire=828736 send_s=0.000538
+round=2 node1 -> node2 payload=828540 wire=828736 send_s=0.000445
+round=2 node2 -> node3 payload=828540 wire=828736 send_s=0.000524
+round=2 node3 -> node1 payload=828540 wire=828736 send_s=0.000494
+round=3 node1 -> node2 payload=828540 wire=828736 send_s=0.000378
+round=3 node2 -> node3 payload=828540 wire=828736 send_s=0.000371
+round=3 node3 -> node1 payload=828540 wire=828736 send_s=0.000381
+round=1  accuracy=97.38%  elapsed=8.705s
+round=2  accuracy=98.25%  elapsed=16.551s
+round=3  accuracy=98.23%  elapsed=24.330s
+共9次TCP模型传递；训练退出后离线评估=98.23%
+这是顺序循环学习，非同步 FedAvg；elapsed 不包含离线评估。

@@ -1,0 +1,364 @@
+保留已完成实验 baseline_s42
+运行 gzip_s42
+启动 server PID=1200 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s42/server.log
+启动 client1 PID=1201 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s42/client1.log
+启动 client2 PID=1202 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s42/client2.log
+启动 client3 PID=1203 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s42/client3.log
+{
+  "final_accuracy": 0.9778,
+  "rounds": 3,
+  "elapsed_s": 11.187376125017181,
+  "cumulative_wire_bytes": 14061779,
+  "first_target_round": 1,
+  "model_sha256": "a6262e9072ebeee81fa5b523c6b6cb82e7c83e90011a5173ab8b6d7f47de2ccc",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51039,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s42",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 42,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "gzip",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8_s42
+启动 server PID=1219 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s42/server.log
+启动 client1 PID=1220 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s42/client1.log
+启动 client2 PID=1221 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s42/client2.log
+启动 client3 PID=1222 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s42/client3.log
+{
+  "final_accuracy": 0.9775,
+  "rounds": 3,
+  "elapsed_s": 11.4618734579999,
+  "cumulative_wire_bytes": 9338860,
+  "first_target_round": 1,
+  "model_sha256": "cb567cc30baa86b82523e1c8fd657230614f578bc0d31e0034a2a124ca5b3d8a",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51079,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s42",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 42,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8ef_s42
+启动 server PID=1276 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s42/server.log
+启动 client1 PID=1277 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s42/client1.log
+启动 client2 PID=1278 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s42/client2.log
+启动 client3 PID=1279 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s42/client3.log
+{
+  "final_accuracy": 0.9774,
+  "rounds": 3,
+  "elapsed_s": 11.546999874990433,
+  "cumulative_wire_bytes": 9338843,
+  "first_target_round": 1,
+  "model_sha256": "f08dd5b471a64923e99d4524c5ac1d4f00ce26f490fad94e626a2de1ea447757",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51119,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s42",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 42,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": true,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 baseline_s43
+启动 server PID=1286 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s43/server.log
+启动 client1 PID=1287 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s43/client1.log
+启动 client2 PID=1288 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s43/client2.log
+启动 client3 PID=1289 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s43/client3.log
+{
+  "final_accuracy": 0.9761,
+  "rounds": 3,
+  "elapsed_s": 12.496665500104427,
+  "cumulative_wire_bytes": 14923463,
+  "first_target_round": 1,
+  "model_sha256": "7f1dc8e4b09581901b5c3a1dcd50a7d44abf03272f2c49c9756072c5326c7ee8",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51178,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s43",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 43,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "fp32",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 gzip_s43
+启动 server PID=1388 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s43/server.log
+启动 client1 PID=1389 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s43/client1.log
+启动 client2 PID=1390 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s43/client2.log
+启动 client3 PID=1391 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s43/client3.log
+{
+  "final_accuracy": 0.9761,
+  "rounds": 3,
+  "elapsed_s": 12.349100916879252,
+  "cumulative_wire_bytes": 13919957,
+  "first_target_round": 1,
+  "model_sha256": "7f1dc8e4b09581901b5c3a1dcd50a7d44abf03272f2c49c9756072c5326c7ee8",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51245,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s43",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 43,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "gzip",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8_s43
+启动 server PID=1454 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s43/server.log
+启动 client1 PID=1455 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s43/client1.log
+启动 client2 PID=1456 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s43/client2.log
+启动 client3 PID=1457 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s43/client3.log
+{
+  "final_accuracy": 0.9763,
+  "rounds": 3,
+  "elapsed_s": 12.235789916943759,
+  "cumulative_wire_bytes": 9338859,
+  "first_target_round": 1,
+  "model_sha256": "a22e6831a03110901ba81c258c4536986ef17f751064ea101e45eb3c6468dcf8",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51301,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s43",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 43,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8ef_s43
+启动 server PID=1503 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s43/server.log
+启动 client1 PID=1504 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s43/client1.log
+启动 client2 PID=1505 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s43/client2.log
+启动 client3 PID=1506 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s43/client3.log
+{
+  "final_accuracy": 0.9755,
+  "rounds": 3,
+  "elapsed_s": 12.174199041211978,
+  "cumulative_wire_bytes": 9338844,
+  "first_target_round": 1,
+  "model_sha256": "ab8e1d1addf8fc17e8f637f764d6ea63d1e3bf648af91ec5b9ef81e94cdc53f6",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51352,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s43",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 43,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": true,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 baseline_s44
+启动 server PID=1551 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s44/server.log
+启动 client1 PID=1552 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s44/client1.log
+启动 client2 PID=1553 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s44/client2.log
+启动 client3 PID=1554 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s44/client3.log
+{
+  "final_accuracy": 0.9779,
+  "rounds": 3,
+  "elapsed_s": 12.218924291897565,
+  "cumulative_wire_bytes": 14923458,
+  "first_target_round": 1,
+  "model_sha256": "44a67cf00c7e0b919d3bb194caaaec8a83e9d28a5ef69fa82e3dd83d75a7f364",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51407,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/baseline_s44",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 44,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "fp32",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 gzip_s44
+启动 server PID=1572 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s44/server.log
+启动 client1 PID=1573 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s44/client1.log
+启动 client2 PID=1574 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s44/client2.log
+启动 client3 PID=1575 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s44/client3.log
+{
+  "final_accuracy": 0.9779,
+  "rounds": 3,
+  "elapsed_s": 12.863767916103825,
+  "cumulative_wire_bytes": 14066212,
+  "first_target_round": 1,
+  "model_sha256": "44a67cf00c7e0b919d3bb194caaaec8a83e9d28a5ef69fa82e3dd83d75a7f364",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51451,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/gzip_s44",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 44,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "gzip",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8_s44
+启动 server PID=1636 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s44/server.log
+启动 client1 PID=1637 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s44/client1.log
+启动 client2 PID=1638 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s44/client2.log
+启动 client3 PID=1639 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s44/client3.log
+{
+  "final_accuracy": 0.9783,
+  "rounds": 3,
+  "elapsed_s": 12.952359959017485,
+  "cumulative_wire_bytes": 9338869,
+  "first_target_round": 1,
+  "model_sha256": "deb187f208e201f522c4d25a3d012b3f2ea3aca800d38e0fe73d8e1b9c989e46",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51522,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_s44",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 44,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": false,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}
+运行 int8ef_s44
+启动 server PID=1668 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s44/server.log
+启动 client1 PID=1669 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s44/client1.log
+启动 client2 PID=1670 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s44/client2.log
+启动 client3 PID=1671 日志=/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s44/client3.log
+{
+  "final_accuracy": 0.9779,
+  "rounds": 3,
+  "elapsed_s": 12.695009208051488,
+  "cumulative_wire_bytes": 9338855,
+  "first_target_round": 1,
+  "model_sha256": "cf7dfc2aad44a66b347b591b6702cc8ccef5bcc3b4e7f2203ec173b9629d11f9",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 51572,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8ef_s44",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 44,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": true,
+    "bandwidth_mbps": 0.0,
+    "latency_ms": 0.0
+  }
+}

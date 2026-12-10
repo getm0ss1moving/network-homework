@@ -1,0 +1,28 @@
+{
+  "final_accuracy": 0.9775,
+  "rounds": 3,
+  "elapsed_s": 36.56442570802756,
+  "cumulative_wire_bytes": 9339233,
+  "first_target_round": 1,
+  "model_sha256": "cb567cc30baa86b82523e1c8fd657230614f578bc0d31e0034a2a124ca5b3d8a",
+  "test_samples": 10000,
+  "config": {
+    "host": "127.0.0.1",
+    "port": 52680,
+    "clients": "client1,client2,client3",
+    "test_data": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/test_data.pt",
+    "output": "/Users/duanzeyu/Desktop/大作业选题1课程提供代码(1)/选题1完整项目/results/int8_bw1_s42",
+    "rounds": 3,
+    "epochs": 1,
+    "batch_size": 128,
+    "lr": 0.01,
+    "seed": 42,
+    "threads": 1,
+    "timeout": 120.0,
+    "min_clients": null,
+    "mode": "int8",
+    "error_feedback": false,
+    "bandwidth_mbps": 1.0,
+    "latency_ms": 0.0
+  }
+}

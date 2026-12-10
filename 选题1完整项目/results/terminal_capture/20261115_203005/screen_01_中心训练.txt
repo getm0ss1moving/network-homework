@@ -1,0 +1,19 @@
+TCP 联邦学习真实运行 | 01 中心训练
+段泽羽 524030910150 / 葛思 524030910149
+证据目录: results/terminal_capture/20261115_203005/central
+配置: seed=42 rounds=3 epochs=1 limit=0 mode=fp32 TCP=127.0.0.1
+本屏为刚完成运行的日志摘录；完整原始 JSONL 未改写。
+server:PID=6709  client1:PID=6710  client2:PID=6711
+client3:PID=6712
+server.log 第1轮完整发送/接收事件，单位 B、s:
+SEND r=1 client3 payload=828540 wire=828926 send_s=0.001008
+SEND r=1 client1 payload=828540 wire=828926 send_s=0.000807
+SEND r=1 client2 payload=828540 wire=828926 send_s=0.000989
+RECV r=1 client1 payload=828540 wire=829088 wait=3.466 recv=0.000523
+RECV r=1 client3 payload=828540 wire=829085 wait=3.478 recv=0.000428
+RECV r=1 client2 payload=828540 wire=829085 wait=3.478 recv=0.000489
+round=1  accuracy=94.25%  elapsed=4.141s
+round=2  accuracy=96.78%  elapsed=7.892s
+round=3  accuracy=97.78%  elapsed=11.546s
+完整测试集 n=10000; 最终准确率=97.78%
+每端20000训练样本；每轮聚合60000样本；测试集未进入训练。
