@@ -1,6 +1,6 @@
 # 选题 1 · 基于 TCP 的联邦学习系统
 
-[项目说明与测试数据（PDF，4 页）](PROJECT.pdf) · [GitHub 自动测试](https://github.com/getm0ss1moving/network-homework/actions/workflows/check.yml)
+[项目说明、测试报告与用户手册（PDF，6 页）](PROJECT.pdf) · [课程数据集](data/) · [GitHub 自动测试](https://github.com/getm0ss1moving/network-homework/actions/workflows/check.yml)
 
 **A0 竖版海报**（841 × 1189 毫米） · [打印版 PDF](poster/A0.pdf) · [可编辑版 SVG](poster/A0.svg)
 
@@ -17,22 +17,68 @@
 
 本机完整复测共 23 组。与 FP32 相比，8 位量化加误差反馈使三组随机种子的平均上传量减少 **74.84%**，双向总量减少 **37.42%**，平均准确率低 **0.033 个百分点**。时间受机器负载影响，详见项目说明第 3 页。
 
-## 从零开始
+## 文档索引
 
-使用 Python 3.12，在项目根目录执行以下命令。Windows 的激活命令为 `.venv\Scripts\activate`。
+| 课程要求 | 对应内容 | PDF 页码 |
+| --- | --- | --- |
+| 设计文档 | 三种系统架构图、TCP 封包结构定义、按样本数聚合 | [第 1 页](PROJECT.pdf#page=1) |
+| 测试报告 | 最终模型准确率曲线、类别分布、拓扑对照、压缩实验、网络监测日志截图和容错 | [第 2–4 页](PROJECT.pdf#page=2) |
+| 用户手册 | 环境配置、数据校验、自动训练和推理、四终端启动顺序、扩展演示与排错 | [第 5–6 页](PROJECT.pdf#page=5) |
+
+## 环境配置与数据集
+
+仓库和含数据集的提交包都已包含四份原始课程文件，共约 210 MiB。解压后保留 `data/` 与 `run.py` 的相对位置。依赖装好后，校验数据、训练和推理都可离线完成。
+
+| 文件 | 样本数 | 用途 |
+| --- | ---: | --- |
+| [client1_data.pt](data/client1_data.pt) | 20,000 | 客户端 1 训练 |
+| [client2_data.pt](data/client2_data.pt) | 20,000 | 客户端 2 训练 |
+| [client3_data.pt](data/client3_data.pt) | 20,000 | 客户端 3 训练 |
+| [test_data.pt](data/test_data.pt) | 10,000 | 服务器评估和离线推理 |
+
+在项目根目录使用 Python 3.12。macOS 或 Linux 执行前两行创建和激活环境。Windows 命令提示符中将前两行换为 `py -3.12 -m venv .venv` 和 `.venv\Scripts\activate.bat`。安装依赖通常需要联网。
 
 ```bash
-python3 -m venv .venv
+python3.12 -m venv .venv
 source .venv/bin/activate
 python -m pip install -r requirements.txt
-python fetch_data.py
-python run.py --output runs/demo
-python infer.py --model runs/demo/final_model.pt --data data/test_data.pt --count 20
+python fetch_data.py --check
 ```
 
-数据准备脚本优先使用现有文件和本地 Git 历史，缺件时从仓库固定版本下载。四个文件约 210 MiB，均校验 SHA-256。已有课程数据时可用 `python fetch_data.py --source "/课程原件所在目录" --offline`。仅核验可运行 `python fetch_data.py --check`。
+确认出现四行“已校验”。`--check` 只读取本地文件并对照 SHA-256 校验值。缺件时可用 `python fetch_data.py --source "/课程原件所在目录" --offline` 补齐，或用 `python fetch_data.py` 从历史版本恢复。校验失败时先备份并移走损坏的文件，脚本不会覆盖它。
+
+## 启动方式一 · 一键训练与推理
+
+```bash
+python run.py --output runs/demo
+python infer.py --model runs/demo/final_model.pt --data data/test_data.pt --count 20
+python monitor.py runs/demo
+```
+
+启动器自动分配本地端口，先启动服务器，再启动 3 个独立客户端。三端注册完成后开始训练。训练结束再运行推理，最后打开 `runs/demo/monitor.html` 查看首轮通信和三轮准确率。使用 `python monitor.py runs/demo --png` 可通过本机 Chrome 或 Chromium 自动截图。
 
 演示默认用 CPU，3 轮，每轮本地训练 1 遍，批量 128，学习率 0.01。控制台实时输出每轮收发字节与耗时。指定的输出目录必须尚不存在，重复运行可省略 `--output` 自动建新目录。
+
+## 启动方式二 · 手动演示多进程
+
+先打开四个终端，都进入项目根目录并激活同一虚拟环境。确认 `runs/manual` 是未使用的新路径。以下每行在一个独立终端运行，手动模式与一键模式任选一种即可。
+
+```bash
+python -u server.py --port 9000 --test-data data/test_data.pt --output runs/manual
+python -u client.py --port 9000 --client-id client1 --data data/client1_data.pt
+python -u client.py --port 9000 --client-id client2 --data data/client2_data.pt
+python -u client.py --port 9000 --client-id client3 --data data/client3_data.pt
+```
+
+1. 终端 1 运行第一行，看到 `listening` 后保持运行。
+2. 在 90 秒内分别启动终端 2、3、4 中的客户端，不要等待上一个客户端结束。若端口被占用，四条命令一起换到同一空闲端口。
+3. 服务器收到三次 `registered` 后并行训练。观察下发 `broadcast`、回传 `update_received`、聚合 `aggregated` 和评估 `evaluation`。三轮结束、进程退出后执行以下推理命令。
+
+```bash
+python infer.py --model runs/manual/final_model.pt --data data/test_data.pt --count 20
+```
+
+手动模式的通信事件直接输出在各自终端。需要自动保存原始日志并生成监测图时使用一键模式。
 
 ## 演示扩展
 
@@ -43,7 +89,8 @@ python run.py --straggler
 python run.py --mode int8 --error-feedback --bandwidth-mbps 1
 ```
 
-- 环形节点串行更新同一个模型，进程退出后离线评估。云边端把三份训练集各切成互斥的两半，两级都按实际样本数加权。
+- 环形依次启动节点 1、2、3，每个节点先监听再连接后继。模型按 1 → 2 → 3 → 1 串行更新，进程退出后离线评估。
+- 云边端先把三份训练集各切成互斥的两半，再启动云端、两个边缘和六个客户端。客户端 1–3 归边缘 1，4–6 归边缘 2。边缘等本组三端注册完成后向云端注册，两级都按实际样本数加权。
 - 掉队演示默认每端用前 2,000 张，在注册前完成优化器首次加载。服务器超时 3 秒，至少两端才更新。超时节点本次退出，后续轮次由剩余节点推进。若高负载导致正常端也超时，可查看 `server.log` 中的 `client_failed` 和 `round_skipped`。全部轮次都跳过时，程序以失败退出。
 - 自定义问题研究低带宽下上传压缩的收益。下发固定使用 32 位浮点数（FP32），上传可选 `fp32`、`gzip` 或 `int8`。误差反馈将上一轮量化遗漏的部分加回下次增量，只在收到接纳确认后保留。限速在每条连接的应用层执行。
 

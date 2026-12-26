@@ -27,7 +27,7 @@ jobs:
           git diff --exit-code 138ac9eb11b474c67b2e3ce8a4121e29c4dfb9e8 -- model.py
       - name: Test and replay seven scenarios
         run: |
-          python fetch_data.py --offline
+          python fetch_data.py --check
           python retest.py --suite core --output runs/ci
           cat runs/ci/results.csv
       - name: Preserve test evidence

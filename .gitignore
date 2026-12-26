@@ -1,6 +1,10 @@
-data/
 runs/
 *.pt
+/data/*
+!/data/client1_data.pt
+!/data/client2_data.pt
+!/data/client3_data.pt
+!/data/test_data.pt
 *.py[cod]
 __pycache__/
 .venv/
