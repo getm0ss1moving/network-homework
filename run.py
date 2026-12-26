@@ -328,8 +328,10 @@ def main():
                     args.device,
                     *net,
                 ]
-                if args.straggler and i == 3:
-                    argv += ["--delay-seconds", 5, "--delay-round", 1]
+                if args.straggler:
+                    argv += ["--prepare-optimizer"]
+                    if i == 3:
+                        argv += ["--delay-seconds", 5, "--delay-round", 1]
                 spawn(f"client{i}", "client.py", argv)
         config = {
             k: str(v) if isinstance(v, Path) else v for k, v in vars(args).items()

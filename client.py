@@ -4,6 +4,8 @@ import argparse
 import socket
 import time
 
+import torch
+
 from model import build_model
 from common import setup, client_dataset, cpu_state, train, log, state_hash
 from codec import decode_state, compress_delta
@@ -24,6 +26,9 @@ def parser():
     p.add_argument("--latency-ms", type=float, default=0.0)
     p.add_argument("--delay-seconds", type=float, default=0.0)
     p.add_argument("--delay-round", type=int, default=1)
+    p.add_argument(
+        "--prepare-optimizer", action="store_true", help="注册前加载 SGD 的延迟依赖"
+    )
     return p
 
 
@@ -31,6 +36,15 @@ def main():
     args = parser().parse_args()
     setup(42, args.threads)
     data = client_dataset(args.data, args.client_id, args.limit)
+    if args.prepare_optimizer:
+        # 掉队实验只有 3 秒。在注册之前完成首次构造的延迟导入，不读样本、不做梯度更新。
+        started = time.perf_counter()
+        torch.optim.SGD(build_model().parameters(), lr=0.01)
+        log(
+            "optimizer_ready",
+            client_id=args.client_id,
+            elapsed_s=time.perf_counter() - started,
+        )
     sock = connect(args.host, args.port)
     try:
         register(sock, args.client_id, len(data))
