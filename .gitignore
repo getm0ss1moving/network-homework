@@ -1,0 +1,9 @@
+data/
+runs/
+*.pt
+*.py[cod]
+__pycache__/
+.venv/
+.DS_Store
+.ruff_cache/
+.pytest_cache/
