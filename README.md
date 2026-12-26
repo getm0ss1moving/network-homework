@@ -2,6 +2,8 @@
 
 [项目说明与测试数据（PDF，4 页）](PROJECT.pdf) · [GitHub 自动测试](https://github.com/getm0ss1moving/network-homework/actions/workflows/check.yml)
 
+**A0 竖版海报**（841 × 1189 毫米） · [打印版 PDF](poster/A0.pdf) · [可编辑版 SVG](poster/A0.svg)
+
 三个独立客户端各自训练一份 MNIST 数据，只交换模型或模型增量。服务器按本轮实际参与的样本数加权平均（FedAvg），每轮在独立的 10,000 张图像上评估。课程的 `model.py` 保持原样。
 
 | 本机复测 · 种子 42 | 运行方式 | 第 3 轮准确率 |
