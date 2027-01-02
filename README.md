@@ -1,6 +1,6 @@
 # 选题 1 · 基于 TCP 的联邦学习系统
 
-[项目说明、测试报告与用户手册（PDF，6 页）](PROJECT.pdf) · [课程数据集](data/) · [GitHub 自动测试](https://github.com/getm0ss1moving/network-homework/actions/workflows/check.yml)
+[项目说明、测试报告与用户手册（PDF，7 页）](PROJECT.pdf) · [课程数据集](data/) · [GitHub 自动测试](https://github.com/getm0ss1moving/network-homework/actions/workflows/check.yml)
 
 **A0 竖版海报**（841 × 1189 毫米） · [打印版 PDF](poster/A0.pdf) · [可编辑版 SVG](poster/A0.svg)
 
@@ -13,7 +13,7 @@
 | 云边端 | 1 个云节点 + 2 个边缘节点 + 6 个客户端 | 96.00% |
 | 掉队容错 | 第 3 端延迟 5 秒，另两端完成 3 轮，每轮 4,000 张 | 79.57% |
 
-基础要求按全量中心式准确率高于 85% 验收。掉队组只检验超时后能否继续。各节点运行在本机回环地址，通过真实 TCP 连接通信。未进行手机 Wi‑Fi 实测。
+基础要求按全量中心式准确率高于 85% 验收。上表使用本机 TCP 回环，掉队组用于检验超时后能否继续。另有真实安卓热点训练，手机三轮均回传并参与聚合，最终准确率为 **97.77%**。
 
 本机完整复测共 23 组。与 FP32 相比，8 位量化加误差反馈使三组随机种子的平均上传量减少 **74.84%**，双向总量减少 **37.42%**，平均准确率低 **0.033 个百分点**。时间受机器负载影响，详见项目说明第 3 页。
 
@@ -24,6 +24,7 @@
 | 设计文档 | 三种系统架构图、TCP 封包结构定义、按样本数聚合 | [第 1 页](PROJECT.pdf#page=1) |
 | 测试报告 | 最终模型准确率曲线、类别分布、拓扑对照、压缩实验、网络监测日志截图和容错 | [第 2–4 页](PROJECT.pdf#page=2) |
 | 用户手册 | 环境配置、数据校验、自动训练和推理、四终端启动顺序、扩展演示与排错 | [第 5–6 页](PROJECT.pdf#page=5) |
+| 安卓跨设备实测 | Wi-Fi 拓扑、三轮收发证据、手机计算与接收时间 | [第 7 页](PROJECT.pdf#page=7) |
 
 ## 环境配置与数据集
 
@@ -93,6 +94,24 @@ python run.py --mode int8 --error-feedback --bandwidth-mbps 1
 - 云边端先把三份训练集各切成互斥的两半，再启动云端、两个边缘和六个客户端。客户端 1–3 归边缘 1，4–6 归边缘 2。边缘等本组三端注册完成后向云端注册，两级都按实际样本数加权。
 - 掉队演示默认每端用前 2,000 张，在注册前完成优化器首次加载。服务器超时 3 秒，至少两端才更新。超时节点本次退出，后续轮次由剩余节点推进。若高负载导致正常端也超时，可查看 `server.log` 中的 `client_failed` 和 `round_skipped`。全部轮次都跳过时，程序以失败退出。
 - 自定义问题研究低带宽下上传压缩的收益。下发固定使用 32 位浮点数（FP32），上传可选 `fp32`、`gzip` 或 `int8`。误差反馈将上一轮量化遗漏的部分加回下次增量，只在收到接纳确认后保留。限速在每条连接的应用层执行。
+
+## 安卓热点训练与网页展示
+
+Mac 通过 Wi-Fi 连接安卓热点。Mac 运行服务器与客户端 1、2，手机在 Termux 里运行客户端 3。三端各有 20,000 张训练图，三轮准确率为 **94.27% → 96.85% → 97.77%**。归档实测的三轮训练与评估共 **54.85 秒**，双向模型与确认帧约 **14.924 MB**。报告中的本机限速实验和本节安卓实验采用各自的运行记录。
+
+下载 [离线展示网页](results/android-wifi/showcase.html) 到本地后双击打开，可切换推理样本、误判样本和三轮 TCP 日志。实验编号、逐轮指标和网页内保存的收发事件见 [安卓实测数据](results/android-wifi/README.md)。
+
+1. 安卓安装 [Termux](https://github.com/termux/termux-app#installation)，执行 `pkg update && pkg upgrade`，再执行 `pkg install python-torch python-numpy`。复制本项目的 `client.py`、`codec.py`、`common.py`、`federation.py`、`model.py`、`transport.py` 和 `data/client3_data.pt` 到 Termux，保持相对目录。也可以下载本仓库 ZIP 后解压。
+2. 安卓开热点，Mac 加入并查出自己的 Wi-Fi IPv4 地址。在已激活虚拟环境的 Mac 终端执行下方命令，将示例地址替换为当前 Mac 的热点 IP。
+
+```bash
+python wifi_demo/launch.py 10.54.194.76 --full
+```
+
+3. 等 Mac 打印监听后，在 90 秒内把 Mac 终端给出的命令粘贴到手机的项目目录。全量模式使用 `--limit 0`，手机应以 20,000 张注册。
+4. 每轮三端均回传且共 60,000 张才通过全量验收。验收后脚本把原始日志和 `展示.html` 保存到新建的 `runs/wifi_full_...`，更新 `runs/wifi_latest.html`，并用 Mac 默认浏览器打开本次页面。加 `--no-open` 时只生成页面。
+
+略去 `--full` 可先做每端 2,000 张的一轮联调。实验使用可信局域网，监听地址只绑定到所填的 Mac IP。
 
 ## 复测与证据
 

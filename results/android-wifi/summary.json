@@ -1,0 +1,16 @@
+{
+  "run_id": "wifi_full_20261230_095007_821067",
+  "snapshot": "showcase.html",
+  "snapshot_sha256": "02f8d970e688f5d327876f65b609759c789a60f1dadc6f40c9e8ecdb5f143451",
+  "source": "Field values extracted from the saved presentation for this run",
+  "server_ipv4": "10.54.194.76",
+  "server_port": 9000,
+  "android_ipv4": "10.54.194.157",
+  "rounds": 3,
+  "training_samples_per_round": 60000,
+  "test_samples": 10000,
+  "correct_predictions": 9777,
+  "final_accuracy": 0.9777,
+  "elapsed_s_display": 54.85,
+  "bidirectional_MB_display": 14.924
+}
